@@ -172,3 +172,50 @@ linter:
 ---
 
 ✅ This updated doc ensures your project follows **strict structure, modern Dart features, enforced linting, production-ready practices, and UX improvements (like tap-to-unfocus for TextFields)**.  
+
+
+## 📌 Latest Flutter Feature: `TextField.onTapOutside`
+
+Flutter introduced the **`onTapOutside`** property for `TextField` and `TextFormField`, which helps unfocus the keyboard when a user taps outside the input field.
+
+### ✅ Example
+
+```dart
+TextField(
+  onTapOutside: (event) {
+    FocusManager.instance.primaryFocus?.unfocus();
+  },
+  decoration: InputDecoration(
+    hintText: 'Enter text',
+  ),
+)
+```
+
+### ⚡ Notes & Best Practices
+- `onTapOutside` works well for dismissing the keyboard when tapping outside a text field.
+- On **mobile platforms**, default touch events may not unfocus automatically (platform convention). Override using the callback if needed.
+- Use `TextFieldTapRegion` to group controls (like buttons near a field) so tapping them doesn’t unfocus the text field:
+
+```dart
+Row(
+  children: [
+    Expanded(
+      child: TextField(
+        onTapOutside: (event) {
+          FocusManager.instance.primaryFocus?.unfocus();
+        },
+      ),
+    ),
+    TextFieldTapRegion(
+      child: IconButton(
+        icon: Icon(Icons.clear),
+        onPressed: () {},
+      ),
+    ),
+  ],
+)
+```
+
+### 🛠 When to Use
+- Use it in **new projects** instead of wrapping everything in a `GestureDetector`.
+- For **older Flutter versions**, fallback to `GestureDetector` + `FocusScope.of(context).unfocus()`.
